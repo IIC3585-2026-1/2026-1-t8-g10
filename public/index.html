@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Draw Battle 🇨🇱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<section id="screen-home" class="screen active">
+  <div class="card">
+    <h1>🎨 Draw Battle</h1>
+    <p class="subtitle">Dos equipos. Dibuja y adivina las palabras antes que el rival.</p>
+
+    <label>Tu nombre</label>
+    <input id="name-input" type="text" maxlength="20" placeholder="Ej: Sofía" />
+
+    <button id="create-btn" class="primary">Crear sala</button>
+
+    <div class="divider"><span>o únete a una sala</span></div>
+
+    <div class="join-row">
+      <input id="code-input" type="text" maxlength="4" placeholder="CÓDIGO" class="code-field" />
+      <button id="join-btn">Unirse</button>
+    </div>
+    <p id="home-error" class="error"></p>
+  </div>
+</section>
+
+<section id="screen-lobby" class="screen">
+  <div class="card wide">
+    <h2>Sala <span id="room-code" class="code-badge"></span></h2>
+    <p class="subtitle">Comparte el código para que otros se unan.</p>
+
+    <div class="teams">
+      <div class="team team-a">
+        <h3>🔴 Equipo A</h3>
+        <ul id="team-a-list"></ul>
+        <button class="join-team" data-team="A">Unirme a A</button>
+      </div>
+      <div class="team team-b">
+        <h3>🔵 Equipo B</h3>
+        <ul id="team-b-list"></ul>
+        <button class="join-team" data-team="B">Unirme a B</button>
+      </div>
+    </div>
+
+    <div id="host-controls" class="host-controls hidden">
+      <div class="setting">
+        <label>Pack de palabras</label>
+        <select id="pack-select"></select>
+      </div>
+      <div class="setting">
+        <label>Palabras por ronda</label>
+        <input id="words-input" type="number" min="3" max="10" value="6" />
+      </div>
+      <button id="start-btn" class="primary">Iniciar batalla</button>
+      <p id="lobby-error" class="error"></p>
+    </div>
+    <p id="waiting-host" class="subtitle hidden">Esperando que el anfitrión inicie la partida…</p>
+  </div>
+</section>
+
+<section id="screen-game" class="screen">
+  <header class="game-header">
+    <div class="race">
+      <div class="race-team">
+        <span class="race-label">🔴 Equipo A</span>
+        <div class="bar"><div id="bar-a" class="bar-fill bar-a"></div></div>
+        <span id="score-a" class="race-score">0</span>
+      </div>
+      <div class="round-pill"><span id="round-label">Ronda 1</span><span id="timer" class="timer"></span></div>
+      <div class="race-team">
+        <span class="race-label">🔵 Equipo B</span>
+        <div class="bar"><div id="bar-b" class="bar-fill bar-b"></div></div>
+        <span id="score-b" class="race-score">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="game-body">
+    <div class="canvas-area">
+      <div id="word-banner" class="word-banner"></div>
+      <canvas id="board"></canvas>
+      <div id="toolbar" class="toolbar hidden">
+        <input type="color" id="color" value="#222222" title="Color" />
+        <input type="range" id="size" min="1" max="40" value="5" title="Grosor" />
+        <button id="eraser">🧽</button>
+        <button id="clear">🗑️ Limpiar</button>
+        <button id="skip">⏭️ Saltar</button>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div id="guess-feed" class="guess-feed"></div>
+      <form id="guess-form" class="guess-form">
+        <input id="guess-input" type="text" autocomplete="off" placeholder="Escribe tu respuesta…" />
+        <button type="submit">Enviar</button>
+      </form>
+    </aside>
+  </div>
+</section>
+
+<div id="overlay" class="overlay hidden">
+  <div class="card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-detail" class="subtitle"></p>
+    <div id="overlay-scores" class="final-scores"></div>
+    <button id="again-btn" class="primary hidden">Jugar de nuevo</button>
+    <p id="overlay-wait" class="subtitle hidden"></p>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
